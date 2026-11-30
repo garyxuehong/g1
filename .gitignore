@@ -1,0 +1,19 @@
+# Godot 4 generated cache and editor state
+.godot/
+*.tmp
+*.swp
+
+# Build and export output
+/build/
+/export/
+/exports/
+
+# Mono / C# (unused for GDScript, kept for safety)
+.mono/
+mono_crash.*.json
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
