@@ -4,3 +4,4 @@
 - Answers to the user are short. Lead with the answer.
 - Specs live in `docs/spec/`. Reference requirement IDs (e.g. `CAM-02`) in commits and code.
 - Commit and push only when the user asks.
+- Push directly to `main`. Do not create feature branches.
