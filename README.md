@@ -4,9 +4,10 @@
 
 ## Specs
 
-Specs live in `docs/spec/`. Requirement IDs (e.g. `CAM-02`) are referenced in commit messages and code comments.
+Specs live in [`docs/spec/`](docs/spec/). Requirement IDs (e.g. `CAM-02`) are referenced in commit messages and code comments.
 
-- `docs/spec/00-vision.md` - vision, pillars, non-goals
-- `docs/spec/01-camera.md` - isometric camera
-- `docs/spec/05-milestones.md` - milestone scope
-- `docs/spec/decisions/` - architecture decision records
+- [00 - Vision](docs/spec/00-vision.md): summary, tech stack, core loop, pillars, non-goals
+- [01 - Camera](docs/spec/01-camera.md): isometric camera requirements (`CAM-01` to `CAM-05`)
+- [05 - Milestones](docs/spec/05-milestones.md): milestone scope and acceptance criteria
+- [Decisions](docs/spec/decisions/): architecture decision records
+  - [0001 - True isometric camera](docs/spec/decisions/0001-true-isometric-camera.md)
