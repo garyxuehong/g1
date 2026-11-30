@@ -32,4 +32,4 @@ Single-player 3D isometric RPG with real-time combat that can be paused at any t
 
 ## Scope risk
 
-Realistic 3D assets and real-time-with-pause combat are both large. Keep them out of the first milestone (see `05-milestones.md`).
+Realistic 3D assets and real-time-with-pause combat are both large. Keep them out of the first milestone (see `milestones/`).
