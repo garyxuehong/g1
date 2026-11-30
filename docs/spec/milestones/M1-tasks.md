@@ -23,7 +23,13 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 ## Map and art
 
 - [ ] One small test map
-- [ ] Placeholder primitives for hero and terrain
+- [ ] Placeholder primitives for terrain
+
+## Hero art
+
+- [ ] Import realistic hero model (glTF/`.glb`) into `assets/`
+- [ ] Scale hero to 1.8 m height, matching the placeholder capsule
+- [ ] Replace capsule and red material in `scenes/main.tscn` with the hero model
 
 ## Done when
 

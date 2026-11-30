@@ -19,4 +19,4 @@ Goal: prove the camera and click-to-move control work in one area.
 
 - Combat, pause, enemies
 - Dialogue, quests, inventory
-- Realistic 3D assets
+- Realistic 3D assets, except the hero
