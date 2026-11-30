@@ -3,6 +3,9 @@
 *.tmp
 *.swp
 
+# Third-party raw assets (licence: see assets/README.md)
+/assets/mixamo/
+
 # Build and export output
 /build/
 /export/
