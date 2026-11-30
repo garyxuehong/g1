@@ -1,6 +1,6 @@
 # g1
 
-3D isometric RPG built in Godot 4 (GDScript). Single-player.
+3D isometric RPG built in Godot 4 (GDScript). Single-player. Release target: HTML5 (web).
 
 **Engine:** Godot 4.7.1-stable (pinned)
 

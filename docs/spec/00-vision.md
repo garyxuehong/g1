@@ -8,6 +8,7 @@ Single-player 3D isometric RPG with real-time combat that can be paused at any t
 
 - Engine: Godot 4.x
 - Language: GDScript
+- Release target: HTML5 (web export)
 - Players: single-player only
 
 ## Core loop
@@ -26,7 +27,7 @@ Single-player 3D isometric RPG with real-time combat that can be paused at any t
 - Multiplayer or local co-op
 - Party of more than one character (single hero only)
 - Gamepad-first controls
-- Mobile or web builds
+- Mobile builds
 - Stylised or low-poly art direction (the target is realistic 3D)
 
 ## Scope risk

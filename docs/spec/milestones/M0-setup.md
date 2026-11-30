@@ -12,6 +12,7 @@ Goal: a Godot 4 project that opens, runs, and is ready for M1 work.
 ## Acceptance
 
 - The project opens in the Godot 4 editor without errors.
+- The main scene runs in the HTML5 export.
 - A fresh clone runs with only the pinned Godot version.
 
 ## Out of scope
