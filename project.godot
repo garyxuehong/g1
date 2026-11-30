@@ -1,0 +1,9 @@
+; Engine configuration file.
+; Godot 4.7.1-stable. Edit via the editor, not by hand.
+
+config_version=5
+
+[application]
+
+config/name="g1"
+config/features=PackedStringArray("4.7", "Forward Plus")

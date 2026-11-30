@@ -2,6 +2,8 @@
 
 3D isometric RPG built in Godot 4 (GDScript). Single-player, Windows / Linux / macOS.
 
+**Engine:** Godot 4.7.1-stable (pinned)
+
 ## Specs
 
 Specs live in [`docs/spec/`](docs/spec/). Requirement IDs (e.g. `CAM-02`) are referenced in commit messages and code comments.
