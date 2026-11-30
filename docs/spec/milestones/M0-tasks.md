@@ -8,7 +8,7 @@ Track progress against [M0](M0-setup.md). Tick when done and merged.
 - [x] Create `project.godot` at repo root
 - [x] Create folders: `scenes/`, `scripts/`, `assets/`
 - [x] Add empty main scene and set it as the run scene
-- [ ] Confirm project runs as HTML5 export
+- [x] Confirm project runs as HTML5 export
 
 ## Done when
 
