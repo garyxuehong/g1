@@ -8,7 +8,6 @@ Single-player 3D isometric RPG with real-time combat that can be paused at any t
 
 - Engine: Godot 4.x
 - Language: GDScript
-- Targets: Windows, Linux, macOS
 - Players: single-player only
 
 ## Core loop

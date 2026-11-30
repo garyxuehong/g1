@@ -1,6 +1,6 @@
 # g1
 
-3D isometric RPG built in Godot 4 (GDScript). Single-player, Windows / Linux / macOS.
+3D isometric RPG built in Godot 4 (GDScript). Single-player.
 
 **Engine:** Godot 4.7.1-stable (pinned)
 
