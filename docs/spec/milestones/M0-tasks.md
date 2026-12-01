@@ -12,4 +12,4 @@ Track progress against [M0](M0-setup.md). Tick when done and merged.
 
 ## Done when
 
-- [ ] All M0 acceptance criteria in [M0](M0-setup.md) pass
+- [x] All M0 acceptance criteria in [M0](M0-setup.md) pass
