@@ -14,6 +14,8 @@ Goal: prove the camera and click-to-move control work in one area.
 - The hero moves to any clicked tile on the grid.
 - The camera angle and projection match `CAM-01` and `CAM-02`.
 - Zoom and follow behave per `CAM-03` and `CAM-04`.
+- The hero is 1.8 m tall in the scene (`HERO-01`).
+- The hero plays `Idle` when stationary and `Walk` while moving (`HERO-02`).
 
 ## Out of scope
 
