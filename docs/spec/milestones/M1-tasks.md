@@ -15,15 +15,15 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 
 ## Grid and movement
 
-- [ ] Tile grid for one small map
+- [x] Tile grid for one small map
 - [ ] Hero placed on grid
 - [ ] Click-to-tile raycast (screen to grid cell)
 - [ ] Hero moves to any clicked tile (M1 acceptance)
 
 ## Map and art
 
-- [ ] One small test map
-- [ ] Placeholder primitives for terrain
+- [x] One small test map
+- [x] Placeholder primitives for terrain
 
 ## Hero art
 
