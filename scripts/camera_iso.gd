@@ -14,6 +14,8 @@ const ZOOM_STEP := 2.0
 const DEADZONE := 2.0  # screen units (world units at ortho size)
 
 var target: Node3D
+var _touches := {}  # finger index -> screen position
+var _pinch_dist := 0.0
 
 
 func _ready() -> void:
@@ -25,13 +27,37 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Desktop: mouse wheel.
 	var mb := event as InputEventMouseButton
-	if mb == null or not mb.pressed:
+	if mb != null and mb.pressed:
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			set_zoom(size - ZOOM_STEP)  # smaller size = zoomed in
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			set_zoom(size + ZOOM_STEP)
 		return
-	if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-		set_zoom(size - ZOOM_STEP)  # smaller size = zoomed in
-	elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-		set_zoom(size + ZOOM_STEP)
+	# Touch: two-finger pinch. Fingers apart = zoom in.
+	var st := event as InputEventScreenTouch
+	if st != null:
+		if st.pressed:
+			_touches[st.index] = st.position
+		else:
+			_touches.erase(st.index)
+		_pinch_dist = _pinch_distance()
+		return
+	var sd := event as InputEventScreenDrag
+	if sd != null:
+		_touches[sd.index] = sd.position
+		var d := _pinch_distance()
+		if _pinch_dist > 0.0 and d > 0.0:
+			set_zoom(size * _pinch_dist / d)
+		_pinch_dist = d
+
+
+func _pinch_distance() -> float:
+	if _touches.size() != 2:
+		return 0.0
+	var pts := _touches.values()
+	return (pts[0] as Vector2).distance_to(pts[1] as Vector2)
 
 
 func set_zoom(value: float) -> void:
