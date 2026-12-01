@@ -9,8 +9,8 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 - [x] Verify unit cube silhouette is a regular hexagon at default zoom (CAM-02)
 - [x] Zoom via `size`, clamped to `MIN_ZOOM`/`MAX_ZOOM` defined in one place (CAM-03)
 - [x] Pick and set `MIN_ZOOM`/`MAX_ZOOM` values (CAM-03)
-- [ ] Follow hero on XZ plane, Y not followed (CAM-04)
-- [ ] Hero stays at screen centre within deadzone while moving (CAM-04)
+- [x] Follow hero on XZ plane, Y not followed (CAM-04)
+- [x] Hero stays at screen centre within deadzone while moving (CAM-04)
 - [ ] Verify two identical meshes on different cells render at the same pixel size (CAM-01)
 
 ## Grid and movement
