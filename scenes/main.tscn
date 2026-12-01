@@ -14,10 +14,5 @@ script = ExtResource("1_cam")
 script = ExtResource("3_hero")
 scale = Vector3(1.18, 1.18, 1.18)
 
-[node name="HeroFar" parent="." instance=ExtResource("2_hero")]
-script = ExtResource("3_hero")
-position = Vector3(-8, 0, -8)
-scale = Vector3(1.18, 1.18, 1.18)
-
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-45, 30, 0)
