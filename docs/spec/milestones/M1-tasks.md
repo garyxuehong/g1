@@ -4,8 +4,8 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 
 ## Camera
 
-- [ ] Scene camera set to `PROJECTION_ORTHOGONAL` (CAM-01)
-- [ ] Fixed pitch/yaw/roll per CAM-02 (`-35.264`, `45`, `0`)
+- [x] Scene camera set to `PROJECTION_ORTHOGONAL` (CAM-01)
+- [x] Fixed pitch/yaw/roll per CAM-02 (`-35.264`, `45`, `0`)
 - [ ] Verify unit cube silhouette is a regular hexagon at default zoom (CAM-02)
 - [ ] Zoom via `size`, clamped to `MIN_ZOOM`/`MAX_ZOOM` defined in one place (CAM-03)
 - [ ] Pick and set `MIN_ZOOM`/`MAX_ZOOM` values (CAM-03)
@@ -29,7 +29,7 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 
 - [x] Source CC0 rigged hero, add to `assets/characters/hero.glb` (HERO-01, HERO-03)
 - [ ] Import hero in Godot (generate `.import`); check 1.8 m height (HERO-01)
-- [ ] Replace capsule and red material in `scenes/main.tscn` with the hero (HERO-01)
+- [x] Replace capsule and red material in `scenes/main.tscn` with the hero (HERO-01)
 - [ ] Play `Idle` when stationary, `Walk` while moving (HERO-02)
 
 ## Done when
