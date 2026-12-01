@@ -6,7 +6,7 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 
 - [x] Scene camera set to `PROJECTION_ORTHOGONAL` (CAM-01)
 - [x] Fixed pitch/yaw/roll per CAM-02 (`-35.264`, `45`, `0`)
-- [ ] Verify unit cube silhouette is a regular hexagon at default zoom (CAM-02)
+- [x] Verify unit cube silhouette is a regular hexagon at default zoom (CAM-02)
 - [ ] Zoom via `size`, clamped to `MIN_ZOOM`/`MAX_ZOOM` defined in one place (CAM-03)
 - [ ] Pick and set `MIN_ZOOM`/`MAX_ZOOM` values (CAM-03)
 - [ ] Follow hero on XZ plane, Y not followed (CAM-04)
