@@ -16,7 +16,7 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 ## Grid and movement
 
 - [x] Tile grid for one small map
-- [ ] Hero placed on grid
+- [x] Hero placed on grid
 - [ ] Click-to-tile raycast (screen to grid cell)
 - [ ] Hero moves to any clicked tile (M1 acceptance)
 

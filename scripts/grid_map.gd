@@ -27,6 +27,12 @@ func _ready() -> void:
 		_add_line(Vector3(0.0, 0.005, p), Vector3(extent, 0.01, LINE_WIDTH), line_mat)
 
 
+# World position of a tile's centre on the floor (y = 0).
+func tile_centre(tile: Vector2i) -> Vector3:
+	var half := MAP_TILES * TILE_SIZE * 0.5
+	return Vector3(-half + (tile.x + 0.5) * TILE_SIZE, 0.0, -half + (tile.y + 0.5) * TILE_SIZE)
+
+
 func _add_line(pos: Vector3, size: Vector3, mat: StandardMaterial3D) -> void:
 	var box := BoxMesh.new()
 	box.size = size
