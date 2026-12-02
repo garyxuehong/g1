@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history for commit count
 
       - name: Install Godot and export templates
         run: |
@@ -36,15 +38,18 @@ jobs:
 
       - name: Export web build
         run: |
-          mkdir -p build/web
+          mkdir -p build/site/game
           godot_bin="$HOME/godot/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_linux.x86_64"
           chmod +x "$godot_bin"
-          "$godot_bin" --headless --export-release "Web" build/web/index.html
+          "$godot_bin" --headless --export-release "Web" build/site/game/index.html
+
+      - name: Build home page and fresh game copy
+        run: python3 tools/build_site.py --site build/site --sha "$GITHUB_SHA"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web/
+          path: build/site/
 
   deploy:
     needs: build
