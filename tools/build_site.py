@@ -149,12 +149,15 @@ def render(sha7: str, game_dir_name: str) -> str:
         all_items = [item for _, items in secs for item in items]
         done = sum(1 for d, _ in all_items if d)
         total = len(all_items)
-        prog_html += (f"<h3>{e(tf.name.replace('-tasks.md', ''))}: "
-                      f"{done}/{total} tasks</h3>{bar(done, total)}")
+        body = ""
         for title, items in secs:
             sd = sum(1 for d, _ in items if d)
-            prog_html += f"<h4>{e(title)} ({sd}/{len(items)})</h4>"
-            prog_html += "".join(task_html(d, t, reqs) for d, t in items)
+            body += f"<h4>{e(title)} ({sd}/{len(items)})</h4>"
+            body += "".join(task_html(d, t, reqs) for d, t in items)
+        name = tf.name.replace("-tasks.md", "")
+        prog_html += (f'<details class="milestone"><summary><strong>{e(name)}: '
+                      f"{done}/{total} tasks</strong> {bar(done, total)}</summary>"
+                      f"{body}</details>")
 
     specs_html = "".join(
         f'<li><a href="https://github.com/garyxuehong/g1/blob/main/docs/spec/{e(f)}">{e(t)}</a></li>'
@@ -180,6 +183,9 @@ td, th {{ border-bottom: 1px solid #eee; padding: 6px 4px; text-align: left; ver
 .btn.alt {{ background: #6b7a70; }}
 small {{ color: #5b6a60; }}
 details {{ border-bottom: 1px solid #eee; padding: 6px 0; }}
+details.milestone {{ border: 1px solid #dde4de; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }}
+details.milestone > summary {{ font-size: 1.05em; }}
+details.milestone .bar {{ display: inline-block; vertical-align: middle; width: 160px; }}
 summary {{ cursor: pointer; }}
 .spec {{ margin: 8px 0 4px 22px; font-size: 0.95em; }}
 .spec h4 {{ margin: 12px 0 4px; }}
