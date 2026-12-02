@@ -120,7 +120,8 @@ def task_html(done: bool, text: str, reqs: dict[str, tuple[str, list[str]]]) -> 
 
 def bar(done: int, total: int) -> str:
     pct = 0 if total == 0 else round(100 * done / total)
-    return (f'<div class="bar"><span style="width:{pct}%"></span></div>'
+    state = "done" if total and done == total else "todo"
+    return (f'<div class="bar {state}"><span style="width:{pct}%"></span></div>'
             f'<small>{done}/{total} ({pct}%)</small>')
 
 
@@ -177,7 +178,8 @@ h2 {{ margin-top: 28px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }}
 table {{ border-collapse: collapse; width: 100%; }}
 td, th {{ border-bottom: 1px solid #eee; padding: 6px 4px; text-align: left; vertical-align: top; }}
 .bar {{ background: #e5ebe6; border-radius: 4px; height: 10px; width: 100%; min-width: 120px; }}
-.bar span {{ display: block; background: #3f7a4f; height: 10px; border-radius: 4px; }}
+.bar span {{ display: block; background: #2f6fd6; height: 10px; border-radius: 4px; }}
+.bar.done span {{ background: #3f7a4f; }}
 .btn {{ display: inline-block; padding: 12px 18px; margin: 6px 6px 6px 0; border-radius: 8px;
        background: #3f7a4f; color: #fff; text-decoration: none; font-weight: 600; }}
 .btn.alt {{ background: #6b7a70; }}
