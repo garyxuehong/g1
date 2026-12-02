@@ -34,4 +34,4 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 
 ## Done when
 
-- [ ] All M1 acceptance criteria in [M1](M1-vertical-slice.md) pass
+- [x] All M1 acceptance criteria in [M1](M1-vertical-slice.md) pass
