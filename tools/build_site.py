@@ -41,19 +41,81 @@ def milestone_rows() -> list[tuple[str, str, str, str]]:
         r"^\| \[(M\d+)\]\(([^)]+)\) \| (.+?) \| (.+?) \|$", text, re.M)]
 
 
-def task_progress(path: Path) -> list[tuple[str, int, int]]:
-    """Per '## section' done/total from checkbox lines."""
-    sections: list[list] = []
-    cur = None
+def task_sections(path: Path) -> list[tuple[str, list[tuple[bool, str]]]]:
+    """Per '## section': list of (done, task text) from checkbox lines."""
+    sections: list[tuple[str, list[tuple[bool, str]]]] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
-            cur = [line[3:].strip(), 0, 0]
-            sections.append(cur)
-        elif cur and re.match(r"- \[[ x]\] ", line):
-            cur[2] += 1
-            if line.startswith("- [x]"):
-                cur[1] += 1
-    return [tuple(s) for s in sections]
+            sections.append((line[3:].strip(), []))
+        elif sections and (m := re.match(r"- \[([ x])\] (.*)$", line)):
+            sections[-1][1].append((m.group(1) == "x", m.group(2)))
+    return sections
+
+
+def requirements() -> dict[str, tuple[str, list[str]]]:
+    """Requirement ID (e.g. CAM-02) -> (title, body lines) from docs/spec."""
+    reqs: dict[str, tuple[str, list[str]]] = {}
+    for p in sorted(SPEC.glob("0*.md")):
+        cur = None
+        for line in p.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^## ([A-Z]+-\d+) (.+)$", line)
+            if m:
+                cur = m.group(1)
+                reqs[cur] = (m.group(2).strip(), [])
+            elif line.startswith("## "):
+                cur = None
+            elif cur:
+                reqs[cur][1].append(line)
+    return reqs
+
+
+def inline(text: str) -> str:
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
+
+
+def body_html(lines: list[str]) -> str:
+    out: list[str] = []
+    in_code = in_list = False
+    for raw in lines:
+        if raw.strip().startswith("```"):
+            out.append("</pre>" if in_code else "<pre>")
+            in_code = not in_code
+            continue
+        if in_code:
+            out.append(html.escape(raw) + "\n")
+            continue
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("- "):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{inline(line[2:])}</li>")
+        else:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<p>{inline(line)}</p>")
+    if in_list:
+        out.append("</ul>")
+    if in_code:
+        out.append("</pre>")
+    return "".join(out)
+
+
+def task_html(done: bool, text: str, reqs: dict[str, tuple[str, list[str]]]) -> str:
+    ids = list(dict.fromkeys(re.findall(r"\b([A-Z]+-\d+)\b", text)))
+    details = ""
+    for rid in ids:
+        if rid in reqs:
+            title, lines = reqs[rid]
+            details += f"<h4>{html.escape(rid)} {html.escape(title)}</h4>{body_html(lines)}"
+    if not details:
+        details = "<p>No linked spec requirement.</p>"
+    mark = "✅" if done else "⬜"
+    return (f"<details><summary>{mark} {inline(text)}</summary>"
+            f'<div class="spec">{details}</div></details>')
 
 
 def bar(done: int, total: int) -> str:
@@ -80,15 +142,19 @@ def render(sha7: str, game_dir_name: str) -> str:
         f'{e(i)}</a></td><td>{e(n)}</td><td>{e(s)}</td></tr>'
         for i, f, n, s in milestone_rows())
 
+    reqs = requirements()
     prog_html = ""
     for tf in sorted((SPEC / "milestones").glob("M*-tasks.md")):
-        secs = task_progress(tf)
-        done = sum(d for _, d, _ in secs)
-        total = sum(t for _, _, t in secs)
-        rows = "".join(f"<tr><td>{e(t)}</td><td>{bar(d, n)}</td></tr>" for t, d, n in secs)
+        secs = task_sections(tf)
+        all_items = [item for _, items in secs for item in items]
+        done = sum(1 for d, _ in all_items if d)
+        total = len(all_items)
         prog_html += (f"<h3>{e(tf.name.replace('-tasks.md', ''))}: "
-                      f"{done}/{total} tasks</h3>{bar(done, total)}"
-                      f"<table>{rows}</table>")
+                      f"{done}/{total} tasks</h3>{bar(done, total)}")
+        for title, items in secs:
+            sd = sum(1 for d, _ in items if d)
+            prog_html += f"<h4>{e(title)} ({sd}/{len(items)})</h4>"
+            prog_html += "".join(task_html(d, t, reqs) for d, t in items)
 
     specs_html = "".join(
         f'<li><a href="https://github.com/garyxuehong/g1/blob/main/docs/spec/{e(f)}">{e(t)}</a></li>'
@@ -113,6 +179,13 @@ td, th {{ border-bottom: 1px solid #eee; padding: 6px 4px; text-align: left; ver
        background: #3f7a4f; color: #fff; text-decoration: none; font-weight: 600; }}
 .btn.alt {{ background: #6b7a70; }}
 small {{ color: #5b6a60; }}
+details {{ border-bottom: 1px solid #eee; padding: 6px 0; }}
+summary {{ cursor: pointer; }}
+.spec {{ margin: 8px 0 4px 22px; font-size: 0.95em; }}
+.spec h4 {{ margin: 12px 0 4px; }}
+.spec p {{ margin: 4px 0; }}
+pre {{ background: #f3f6f4; padding: 8px; overflow-x: auto; font-size: 0.85em; }}
+code {{ background: #f3f6f4; padding: 0 3px; border-radius: 3px; }}
 </style>
 </head>
 <body>
