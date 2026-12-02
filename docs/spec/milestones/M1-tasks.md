@@ -28,9 +28,9 @@ Track progress against [M1](M1-vertical-slice.md). Tick when done and merged.
 ## Hero art
 
 - [x] Source CC0 rigged hero, add to `assets/characters/hero.glb` (HERO-01, HERO-03)
-- [ ] Import hero in Godot (generate `.import`); check 1.8 m height (HERO-01)
 - [x] Replace capsule and red material in `scenes/main.tscn` with the hero (HERO-01)
-- [ ] Play `Idle` when stationary, `Walk` while moving (HERO-02)
+- [x] Set hero scale to 1.233 so mesh is 1.8 m tall (HERO-01)
+- [x] Play `Idle` when stationary, `Walk` while moving (HERO-02)
 
 ## Done when
 

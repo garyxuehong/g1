@@ -16,7 +16,7 @@ script = ExtResource("4_map")
 
 [node name="Hero" parent="." instance=ExtResource("2_hero")]
 script = ExtResource("3_hero")
-scale = Vector3(1.18, 1.18, 1.18)
+scale = Vector3(1.233, 1.233, 1.233)
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-45, 30, 0)

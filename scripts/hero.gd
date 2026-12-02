@@ -7,6 +7,8 @@ const SPEED := 3.0  # m/s, ground plane only
 
 var _grid = null  # untyped: GridMap script
 var _target := Vector3.ZERO
+var _anim: AnimationPlayer
+var _walking := false
 
 
 func _ready() -> void:
@@ -15,9 +17,11 @@ func _ready() -> void:
 		position = _grid.tile_centre(START_TILE)
 		_grid.tile_tapped.connect(_on_tile_tapped)
 	_target = position
-	var player := find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if player:
-		player.play("Idle")
+	_anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if _anim:
+		_anim.get_animation("Walk").loop_mode = Animation.LOOP_LINEAR
+		_anim.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+		_anim.play("Idle")
 
 
 func _on_tile_tapped(tile: Vector2i) -> void:
@@ -28,10 +32,19 @@ func _process(delta: float) -> void:
 	var to := _target - position
 	to.y = 0.0
 	var dist := to.length()
-	if dist < 0.001:
+	var moving := dist >= 0.001
+	if moving:
+		var step := SPEED * delta
+		if step >= dist:
+			position = Vector3(_target.x, position.y, _target.z)
+		else:
+			position += to / dist * step
+	_set_walking(moving)
+
+
+# HERO-02: Walk while moving, Idle when stationary.
+func _set_walking(walking: bool) -> void:
+	if walking == _walking or _anim == null:
 		return
-	var step := SPEED * delta
-	if step >= dist:
-		position = Vector3(_target.x, position.y, _target.z)
-	else:
-		position += to / dist * step
+	_walking = walking
+	_anim.play("Walk" if walking else "Idle")
