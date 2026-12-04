@@ -34,6 +34,8 @@ func _process(delta: float) -> void:
 	var dist := to.length()
 	var moving := dist >= 0.001
 	if moving:
+		# HERO-04: face direction of travel (model forward is +Z).
+		rotation.y = atan2(to.x, to.z)
 		var step := SPEED * delta
 		if step >= dist:
 			position = Vector3(_target.x, position.y, _target.z)

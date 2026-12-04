@@ -12,6 +12,10 @@ The hero is a rigged, realistic 3D humanoid model. It replaces the placeholder c
 - AC: hero plays idle when stationary and walk while moving to a clicked tile.
 - Source: `Idle` and `Walk` clips embedded in `hero.glb` (Mixamo, retargeted).
 
+## HERO-04 Face movement direction
+
+- AC: hero turns to face its direction of travel, including when walking backwards on screen (moving toward the camera or away from it).
+
 ## HERO-03 Asset licence
 
 - AC: each hero asset's licence is recorded in `assets/README.md`.
