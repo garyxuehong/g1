@@ -4,11 +4,11 @@ Track progress against [M2](M2-rtwp-mechanics.md). Tick when done and merged.
 
 ## Clock (CLK-01, CLK-02)
 
-- [ ] Add `game_clock.gd` node: `paused`, `delta`, `pause_changed` signal
-- [ ] Setting same pause state is a no-op
-- [ ] Clamp `delta` to max step
-- [ ] Hero movement reads `clock.delta`, not `_process` delta
-- [ ] Unit tests: pause/unpause idempotent, delta is 0 while paused, clamp works
+- [x] Add `game_clock.gd` node: `paused`, `delta`, `pause_changed` signal
+- [x] Setting same pause state is a no-op
+- [x] Clamp `delta` to max step
+- [x] Hero movement reads `clock.delta`, not `_process` delta
+- [ ] Unit tests: pause/unpause idempotent, delta is 0 while paused, clamp works (written, not yet run: no Godot in session)
 
 ## Pause button (PAU-01)
 

@@ -6,6 +6,7 @@ const START_TILE := Vector2i(10, 10)
 const SPEED := 3.0  # m/s, ground plane only
 
 var _grid = null  # untyped: GridMap script
+var _clock = null  # untyped: game_clock.gd (CLK-01)
 var _target := Vector3.ZERO
 var _anim: AnimationPlayer
 var _walking := false
@@ -13,6 +14,7 @@ var _walking := false
 
 func _ready() -> void:
 	_grid = get_node_or_null("../Map")
+	_clock = get_node_or_null("../GameClock")
 	if _grid:
 		position = _grid.tile_centre(START_TILE)
 		_grid.tile_tapped.connect(_on_tile_tapped)
@@ -28,7 +30,11 @@ func _on_tile_tapped(tile: Vector2i) -> void:
 	_target = _grid.tile_centre(tile)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	# CLK-01: gameplay time comes from the clock; nothing changes while paused.
+	if _clock and _clock.paused:
+		return
+	var dt: float = _clock.delta if _clock else _delta
 	var to := _target - position
 	to.y = 0.0
 	var dist := to.length()
@@ -36,7 +42,7 @@ func _process(delta: float) -> void:
 	if moving:
 		# HERO-04: face direction of travel (model forward is +Z).
 		rotation.y = atan2(to.x, to.z)
-		var step := SPEED * delta
+		var step := SPEED * dt
 		if step >= dist:
 			position = Vector3(_target.x, position.y, _target.z)
 		else:

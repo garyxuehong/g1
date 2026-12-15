@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
+[ext_resource type="Script" path="res://scripts/game_clock.gd" id="0_clock"]
 [ext_resource type="Script" path="res://scripts/camera_iso.gd" id="1_cam"]
 [ext_resource type="PackedScene" path="res://assets/characters/hero.glb" id="2_hero"]
 [ext_resource type="Script" path="res://scripts/hero.gd" id="3_hero"]
@@ -10,6 +11,9 @@
 [node name="Camera3D" type="Camera3D" parent="."]
 current = true
 script = ExtResource("1_cam")
+
+[node name="GameClock" type="Node" parent="."]
+script = ExtResource("0_clock")
 
 [node name="Map" type="Node3D" parent="."]
 script = ExtResource("4_map")
