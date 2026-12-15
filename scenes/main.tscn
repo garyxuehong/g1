@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
+[ext_resource type="Script" path="res://scripts/pause_button.gd" id="0_pause"]
 [ext_resource type="Script" path="res://scripts/game_clock.gd" id="0_clock"]
 [ext_resource type="Script" path="res://scripts/camera_iso.gd" id="1_cam"]
 [ext_resource type="PackedScene" path="res://assets/characters/hero.glb" id="2_hero"]
@@ -14,6 +15,19 @@ script = ExtResource("1_cam")
 
 [node name="GameClock" type="Node" parent="."]
 script = ExtResource("0_clock")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="PauseButton" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+grow_horizontal = 0
+script = ExtResource("0_pause")
 
 [node name="Map" type="Node3D" parent="."]
 script = ExtResource("4_map")

@@ -12,9 +12,9 @@ Track progress against [M2](M2-rtwp-mechanics.md). Tick when done and merged.
 
 ## Pause button (PAU-01)
 
-- [ ] Add HUD `CanvasLayer` with pause icon button, top-right, process mode Always
-- [ ] Icon subscribes to `pause_changed` and swaps pause/play
-- [ ] Verify click and tap toggle in HTML5 build
+- [x] Add HUD `CanvasLayer` with pause icon button, top-right, process mode Always
+- [x] Icon subscribes to `pause_changed` and swaps pause/play
+- [ ] Verify click and tap toggle in HTML5 build (not yet run: no Godot or browser in session)
 
 ## Orders (ORD-01, ORD-02)
 
